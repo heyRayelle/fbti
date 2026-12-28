@@ -1,0 +1,123 @@
+/* 人格卡排版：纯白卡片、细边、克制字号，色值来自 content/personalities.json。 */
+.personality-card, .detail-art, .result-poster {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 24px 20px;
+}
+.personality-card { display: flex; flex-direction: column; height: 100%; transition: border-color .15s; }
+.personality-card:hover { border-color: var(--brand); }
+.personality-face {
+  --face-name-size: 24px;
+  --face-code-size: 20px;
+  --face-art-height: 180px;
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; height: 100%; text-align: center;
+}
+.personality-face__label { margin-bottom: 8px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.personality-face__name { width: 100%; font-size: var(--face-name-size); font-weight: 750; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.personality-face__code { position: relative; z-index: 1; max-width: 100%; margin-top: 3px; color: var(--character); font: 800 var(--face-code-size)/1.25 var(--font-display); letter-spacing: -.3px; overflow-wrap: anywhere; }
+.personality-face__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: var(--face-art-height); margin: 2px 0 10px; }
+.personality-face__art .portrait { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.personality-face__art .portrait-placeholder { height: 100%; }
+.personality-face__quote { max-width: 24em; color: var(--muted); font-size: 13.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.portrait-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12.5px; text-align: center; }
+.empty-shirt { display: grid; place-items: center; width: 52px; height: 60px; border: 1px dashed var(--line); border-radius: 8px 8px 14px 14px; background: var(--surface-soft); }
+
+.gallery-grid .personality-card { padding: 22px 14px 14px; }
+.gallery-grid .personality-face { --face-name-size: 19px; --face-code-size: 15.5px; --face-art-height: 148px; }
+.gallery-grid .personality-face__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gallery-grid .personality-face__art { margin: -12px 0 0; }
+.gallery-grid .personality-face__label, .gallery-grid .personality-face__quote { display: none; }
+
+.detail-art, .result-poster { padding: 38px 24px 28px; width: 100%; max-width: 420px; margin-inline: auto; }
+.detail-art .personality-face, .result-poster .personality-face { --face-name-size: 34px; --face-code-size: 26px; --face-art-height: 230px; }
+.detail-art .personality-face__art, .result-poster .personality-face__art { margin: -38px 0 12px; }
+.detail-art .personality-face__quote, .result-poster .personality-face__quote { font-size: 14.5px; color: var(--ink); }
+
+/* 详情与结果单卡按人物实际画面高度微调文字与人物间距，保持统一紧凑（约 12–22px）。 */
+.detail-art .personality-face[data-persona="LABU-BU"] .personality-face__art,
+.result-poster .personality-face[data-persona="LABU-BU"] .personality-face__art,
+.detail-art .personality-face[data-persona="GOAT-R"] .personality-face__art,
+.result-poster .personality-face[data-persona="GOAT-R"] .personality-face__art,
+.detail-art .personality-face[data-persona="GOAT-M"] .personality-face__art,
+.result-poster .personality-face[data-persona="GOAT-M"] .personality-face__art,
+.detail-art .personality-face[data-persona="SOLO"] .personality-face__art,
+.result-poster .personality-face[data-persona="SOLO"] .personality-face__art,
+.detail-art .personality-face[data-persona="LESE"] .personality-face__art,
+.result-poster .personality-face[data-persona="LESE"] .personality-face__art { margin-top: -8px; }
+
+.detail-art .personality-face[data-persona="VAR"] .personality-face__art,
+.result-poster .personality-face[data-persona="VAR"] .personality-face__art,
+.detail-art .personality-face[data-persona="FBI"] .personality-face__art,
+.result-poster .personality-face[data-persona="FBI"] .personality-face__art,
+.detail-art .personality-face[data-persona="MEME"] .personality-face__art,
+.result-poster .personality-face[data-persona="MEME"] .personality-face__art { margin-top: -26px; }
+
+.detail-art .personality-face[data-persona="LMAO"] .personality-face__art,
+.result-poster .personality-face[data-persona="LMAO"] .personality-face__art,
+.detail-art .personality-face[data-persona="SUN"] .personality-face__art,
+.result-poster .personality-face[data-persona="SUN"] .personality-face__art { margin-top: -50px; }
+
+.detail-art .personality-face[data-persona="FM27"],
+.result-poster .personality-face[data-persona="FM27"],
+.detail-art .personality-face[data-persona="999+"],
+.result-poster .personality-face[data-persona="999+"] { padding-top: 12px; }
+.detail-art .personality-face[data-persona="FM27"] .personality-face__art,
+.result-poster .personality-face[data-persona="FM27"] .personality-face__art,
+.detail-art .personality-face[data-persona="999+"] .personality-face__art,
+.result-poster .personality-face[data-persona="999+"] .personality-face__art { margin-top: -66px; }
+
+.detail-art .personality-face[data-persona="XIAO"],
+.result-poster .personality-face[data-persona="XIAO"] { padding-top: 24px; padding-bottom: 16px; }
+.detail-art .personality-face[data-persona="XIAO"] .personality-face__art,
+.result-poster .personality-face[data-persona="XIAO"] .personality-face__art { margin-top: -94px; }
+
+.detail-art .personality-face[data-persona="NPC"],
+.result-poster .personality-face[data-persona="NPC"] { padding-top: 30px; padding-bottom: 20px; }
+.detail-art .personality-face[data-persona="NPC"] .personality-face__art,
+.result-poster .personality-face[data-persona="NPC"] .personality-face__art { margin-top: -116px; }
+
+@media (max-width: 760px) {
+  .detail-art, .result-poster { padding: 34px 18px 24px; max-width: 340px; }
+  .detail-art .personality-face, .result-poster .personality-face { --face-name-size: 28px; --face-code-size: 22px; --face-art-height: 192px; }
+  .detail-art .personality-face__art, .result-poster .personality-face__art { margin: -30px 0 10px; }
+  .detail-art .personality-face[data-persona="LABU-BU"] .personality-face__art,
+  .result-poster .personality-face[data-persona="LABU-BU"] .personality-face__art,
+  .detail-art .personality-face[data-persona="GOAT-R"] .personality-face__art,
+  .result-poster .personality-face[data-persona="GOAT-R"] .personality-face__art,
+  .detail-art .personality-face[data-persona="GOAT-M"] .personality-face__art,
+  .result-poster .personality-face[data-persona="GOAT-M"] .personality-face__art,
+  .detail-art .personality-face[data-persona="SOLO"] .personality-face__art,
+  .result-poster .personality-face[data-persona="SOLO"] .personality-face__art,
+  .detail-art .personality-face[data-persona="LESE"] .personality-face__art,
+  .result-poster .personality-face[data-persona="LESE"] .personality-face__art { margin-top: -6px; }
+  .detail-art .personality-face[data-persona="VAR"] .personality-face__art,
+  .result-poster .personality-face[data-persona="VAR"] .personality-face__art,
+  .detail-art .personality-face[data-persona="FBI"] .personality-face__art,
+  .result-poster .personality-face[data-persona="FBI"] .personality-face__art,
+  .detail-art .personality-face[data-persona="MEME"] .personality-face__art,
+  .result-poster .personality-face[data-persona="MEME"] .personality-face__art { margin-top: -20px; }
+  .detail-art .personality-face[data-persona="LMAO"] .personality-face__art,
+  .result-poster .personality-face[data-persona="LMAO"] .personality-face__art,
+  .detail-art .personality-face[data-persona="SUN"] .personality-face__art,
+  .result-poster .personality-face[data-persona="SUN"] .personality-face__art { margin-top: -40px; }
+  .detail-art .personality-face[data-persona="FM27"] .personality-face__art,
+  .result-poster .personality-face[data-persona="FM27"] .personality-face__art,
+  .detail-art .personality-face[data-persona="999+"] .personality-face__art,
+  .result-poster .personality-face[data-persona="999+"] .personality-face__art { margin-top: -54px; }
+  .detail-art .personality-face[data-persona="XIAO"],
+  .result-poster .personality-face[data-persona="XIAO"] { padding-top: 18px; }
+  .detail-art .personality-face[data-persona="XIAO"] .personality-face__art,
+  .result-poster .personality-face[data-persona="XIAO"] .personality-face__art { margin-top: -76px; }
+  .detail-art .personality-face[data-persona="NPC"],
+  .result-poster .personality-face[data-persona="NPC"] { padding-top: 22px; }
+  .detail-art .personality-face[data-persona="NPC"] .personality-face__art,
+  .result-poster .personality-face[data-persona="NPC"] .personality-face__art { margin-top: -94px; }
+  .detail-art .personality-face__quote, .result-poster .personality-face__quote { font-size: 13.5px; }
+  .gallery-grid .personality-card { padding: 18px 10px 10px; border-radius: 14px; }
+  .gallery-grid .personality-face { --face-name-size: 17px; --face-code-size: 14px; --face-art-height: 120px; }
+  .gallery-grid .personality-face__art { margin: -10px 0 0; }
+}

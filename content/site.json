@@ -1,0 +1,122 @@
+{
+  "brand": {
+    "name": "FBTI",
+    "fullName": "Football Fan Personality Test",
+    "slogan": "Football-fan MBTI",
+    "tagline": "解锁你的看球人格",
+    "copyright": "FBTI · Football Fan Personality Test"
+  },
+  "nav": {
+    "home": "首页",
+    "gallery": "人格图鉴",
+    "start": "开始测试",
+    "skip": "跳到主要内容"
+  },
+  "home": {
+    "badge": "24 种球迷人格 · 6 大看球维度",
+    "title": "解锁你的看球人格",
+    "intro": "同一场比赛，不同的你。",
+    "start": "开始测试",
+    "resume": "继续上次测试",
+    "viewResult": "回看本次结果",
+    "meta": "41–43 题 · 约 4 分钟 · 仅存本机",
+    "unlockNote": "24 种人格 · 完成测试解锁完整图鉴",
+    "unlockedNote": "完整人格图鉴已解锁",
+    "featuredAll": "查看全部 24 种人格",
+    "featuredIds": [
+      "BOSS",
+      "SUN",
+      "WIN"
+    ],
+    "model": {
+      "title": "六维看球模型",
+      "dimensions": [
+        { "code": "Si", "name": "队魂黏性" },
+        { "code": "Ti", "name": "战术脑洞" },
+        { "code": "Ne", "name": "抽象乐子" },
+        { "code": "Te", "name": "血压火力" },
+        { "code": "Fe", "name": "群居热度" },
+        { "code": "Se", "name": "松弛享乐" }
+      ]
+    }
+  },
+  "quiz": {
+    "title": "FBTI 测试",
+    "saved": "进度自动保存在本机",
+    "unsaved": "本机暂无法保存进度",
+    "multiHint": "可多选",
+    "scale": [
+      "认同",
+      "中立",
+      "不认同"
+    ],
+    "previous": "上一题",
+    "next": "下一题",
+    "finish": "查看结果",
+    "exit": "返回首页",
+    "restart": "重新开始",
+    "quit": "放弃",
+    "restartTitle": "重新开始？",
+    "restartBody": "本次答案会清空，并重新随机排列题目。",
+    "quitTitle": "放弃本次测试？",
+    "quitBody": "这会清除当前进度。",
+    "confirmRestart": "清空重测",
+    "confirmQuit": "放弃并返回",
+    "cancel": "继续答题",
+    "expired": "题库已更新，请重新开始。",
+    "badProgress": "上次进度无法恢复，请重新开始。",
+    "hiddenNote": "按最近三个月的实际情况选择。",
+    "nameNote": "仅用于显示称呼。",
+    "synced": "进度已同步。"
+  },
+  "gallery": {
+    "title": "人格图鉴",
+    "intro": "22 种球迷人格与 2 个人蜜分支。",
+    "all": "全部",
+    "illustrated": "已有形象",
+    "search": "搜索名称或缩写",
+    "empty": "没有找到匹配的人格。",
+    "artPending": "形象待补",
+    "count": "共 {count} 个",
+    "back": "返回图鉴",
+    "backHome": "返回首页",
+    "test": "去测测我是哪一型",
+    "shortPending": "详细介绍待完善",
+    "imageAlt": "{name}人格形象",
+    "preview": "预览结果卡",
+    "typeLabel": "您的球迷人格类型为：",
+    "clearSearch": "清空搜索",
+    "lockedTitle": "完成测试即可解锁图鉴",
+    "lockedBody": "先做完一次测试，揭晓你的看球人格后再来看完整图鉴。"
+  },
+  "result": {
+    "sample": "图鉴预览",
+    "save": "保存结果图片",
+    "saving": "正在生成图片…",
+    "share": "分享人格链接",
+    "shared": "链接已复制，不含你的个人答案",
+    "shareLocal": "已复制本地预览链接",
+    "retake": "重新测试",
+    "others": "查看全部图鉴",
+    "noResult": "还没有本次测试结果",
+    "begin": "开始测试"
+  },
+  "share": {
+    "brand": "FBTI",
+    "subtitle": "Football Fan Personality Test",
+    "label": "您的球迷人格类型为：",
+    "tagline": "解锁你的看球人格",
+    "sample": "图鉴预览",
+    "missingArt": "形象待补",
+    "close": "关闭图片",
+    "download": "下载 PNG 图片",
+    "native": "分享图片",
+    "hint": "手机可长按下方图片保存，或点击下载。",
+    "error": "图片生成失败，请重试。",
+    "copyFailed": "未能自动复制，请手动复制链接。"
+  },
+  "common": {
+    "close": "关闭",
+    "error": "页面加载出了点小状况，请刷新重试。"
+  }
+}

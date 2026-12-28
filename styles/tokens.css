@@ -1,0 +1,23 @@
+:root {
+  /* FBTI：低饱和冷灰白底、纯白卡片、炭黑铅字、柔和雾蓝强调色。 */
+  --paper: #f4f5f8;
+  --white: #ffffff;
+  --surface-soft: #f8f9fb;
+  --ink: #181a1f;
+  --muted: #646b75;
+  --brand: #365b7a;
+  --brand-hover: #294760;
+  --tint: #edf3f8;
+  --tint-line: #d4e0ea;
+  --line: #e4e7ee;
+  --danger: #a63a33;
+  --focus: #365b7a;
+  --radius: 18px;
+  --radius-md: 12px;
+  --radius-small: 10px;
+  --page-width: 980px;
+  --font-body: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-display: "SF Pro Display", "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --shadow: 0 8px 28px #181a1f0a;
+  --shadow-card: 0 2px 10px #181a1f06;
+}

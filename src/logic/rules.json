@@ -1,0 +1,309 @@
+{
+  "version": "0.3",
+  "scaleValues": 3,
+  "smoothAlpha": 3,
+  "types": [
+    "BOSS",
+    "YUMY",
+    "SUN",
+    "DOGE",
+    "XIAO",
+    "WTF",
+    "MEME",
+    "FBI",
+    "999+",
+    "VAR",
+    "LABU-BU",
+    "DDDD",
+    "NPC",
+    "KSWL",
+    "LMAO",
+    "SOLO",
+    "DABI-NG",
+    "CULT",
+    "FM27",
+    "WIN"
+  ],
+  "scale": {
+    "J01": {
+      "0": { "DOGE": 2, "MEME": 2, "LMAO": 2 },
+      "1": { "BOSS": 1 },
+      "2": { "XIAO": 2, "VAR": 1 }
+    },
+    "J02": {
+      "0": { "DOGE": 2, "FBI": 2, "MEME": 1 },
+      "1": { "WTF": 1 },
+      "2": { "XIAO": 1, "YUMY": 1 }
+    },
+    "J03": {
+      "0": { "SUN": 2, "CULT": 2 },
+      "1": { "BOSS": 1 },
+      "2": { "WIN": 2, "NPC": 2 }
+    },
+    "J04": {
+      "0": { "WTF": 2, "YUMY": 2, "SOLO": 1 },
+      "1": { "MEME": 1 },
+      "2": { "BOSS": 2, "FBI": 2, "FM27": 1 }
+    },
+    "J05": {
+      "0": { "FBI": 2, "XIAO": 2, "DDDD": 2 },
+      "1": { "MEME": 1 },
+      "2": { "CULT": 2, "999+": 2, "WTF": 1 }
+    },
+    "J06": {
+      "0": { "BOSS": 2, "FBI": 2, "FM27": 2, "DDDD": 1 },
+      "1": {},
+      "2": { "NPC": 2, "YUMY": 1 }
+    },
+    "J07": {
+      "0": { "CULT": 2, "DABI-NG": 2, "999+": 1 },
+      "1": {},
+      "2": { "NPC": 3, "WIN": 1 }
+    },
+    "J08": {
+      "0": { "WIN": 3, "NPC": 1 },
+      "1": { "SUN": 1 },
+      "2": { "CULT": 2, "SUN": 2 }
+    },
+    "J09": {
+      "0": { "999+": 3, "YUMY": 2 },
+      "1": {},
+      "2": { "SOLO": 2, "FBI": 1 }
+    },
+    "J10": {
+      "0": { "FBI": 3, "DOGE": 1 },
+      "1": {},
+      "2": { "XIAO": 2, "YUMY": 1 }
+    },
+    "J11": {
+      "0": { "999+": 2, "MEME": 2, "DOGE": 2, "LMAO": 1 },
+      "1": {},
+      "2": { "DDDD": 1, "XIAO": 1 }
+    },
+    "J12": {
+      "0": { "VAR": 3, "WTF": 2 },
+      "1": {},
+      "2": { "MEME": 1, "YUMY": 1 }
+    },
+    "J13": {
+      "0": { "CULT": 2, "XIAO": 2, "BOSS": 1 },
+      "1": {},
+      "2": { "SOLO": 3, "KSWL": 2 }
+    },
+    "J14": {
+      "0": { "CULT": 2, "SUN": 1 },
+      "1": {},
+      "2": { "LABU-BU": 3, "WIN": 2, "SOLO": 1 }
+    },
+    "J15": {
+      "0": { "YUMY": 3, "NPC": 1 },
+      "1": {},
+      "2": { "BOSS": 2, "DABI-NG": 1 }
+    },
+    "J16": {
+      "0": { "KSWL": 3, "SOLO": 1 },
+      "1": {},
+      "2": { "VAR": 2, "FM27": 1 }
+    },
+    "J17": {
+      "0": { "DABI-NG": 3, "CULT": 1 },
+      "1": {},
+      "2": { "YUMY": 2, "999+": 1 }
+    },
+    "J18": {
+      "0": { "LMAO": 3, "DOGE": 2 },
+      "1": {},
+      "2": { "XIAO": 1, "SOLO": 1 }
+    },
+    "J19": {
+      "0": { "FM27": 3, "DDDD": 1 },
+      "1": {},
+      "2": { "WIN": 2, "SOLO": 1 }
+    },
+    "J20": {
+      "0": { "DDDD": 3, "FM27": 1, "BOSS": 1 },
+      "1": {},
+      "2": { "999+": 1, "LABU-BU": 1 }
+    },
+    "J21": {
+      "0": { "WTF": 3, "VAR": 1 },
+      "1": {},
+      "2": { "XIAO": 2, "MEME": 1 }
+    },
+    "J22": {
+      "0": { "MEME": 3, "SUN": 2 },
+      "1": {},
+      "2": { "WTF": 1, "WIN": 2, "DABI-NG": 1 }
+    },
+    "J23": {
+      "0": { "SUN": 3, "DABI-NG": 1 },
+      "1": {},
+      "2": { "DDDD": 2, "FBI": 1 }
+    },
+    "J24": {
+      "0": { "VAR": 3, "DDDD": 1 },
+      "1": {},
+      "2": { "FBI": 1, "LMAO": 1 }
+    },
+    "J25": {
+      "0": { "NPC": 3, "YUMY": 1 },
+      "1": {},
+      "2": { "DABI-NG": 2, "SUN": 1, "FM27": 1 }
+    },
+    "J26": {
+      "0": { "LABU-BU": 3, "KSWL": 2, "SOLO": 1 },
+      "1": { "LMAO": 1 },
+      "2": { "CULT": 2, "VAR": 1 }
+    }
+  },
+  "choice": {
+    "C01": {
+      "A": { "SOLO": 2 },
+      "B": { "SOLO": 2 },
+      "C": { "KSWL": 3, "DOGE": 2, "LMAO": 1 },
+      "D": { "CULT": 2, "WTF": 1, "NPC": 1 }
+    },
+    "C02": {
+      "A": { "SOLO": 3, "KSWL": 1 },
+      "B": { "CULT": 2, "XIAO": 2 },
+      "C": { "FBI": 3, "DDDD": 1 },
+      "D": { "LMAO": 3, "999+": 1 }
+    },
+    "C03": {
+      "A": { "WIN": 3 },
+      "B": { "CULT": 2, "DABI-NG": 2 },
+      "C": { "SUN": 3, "MEME": 1 },
+      "D": { "SOLO": 2, "FM27": 2, "KSWL": 1 }
+    },
+    "C04": {
+      "A": { "XIAO": 3 },
+      "B": { "BOSS": 3, "FM27": 2 },
+      "C": { "SUN": 3, "MEME": 2 },
+      "D": { "WTF": 3, "LMAO": 1 }
+    },
+    "C05": {
+      "A": { "VAR": 3 },
+      "B": { "WTF": 3 },
+      "C": { "DOGE": 3, "LMAO": 1 },
+      "D": { "MEME": 3 }
+    },
+    "C06": {
+      "A": { "YUMY": 3 },
+      "B": { "DABI-NG": 3 },
+      "C": { "999+": 3 },
+      "D": { "NPC": 3 }
+    },
+    "C07": {
+      "A": { "LMAO": 3 },
+      "B": { "DOGE": 3 },
+      "C": { "DDDD": 3 },
+      "D": { "BOSS": 3 }
+    },
+    "C08": {
+      "A": { "KSWL": 3 },
+      "B": { "FM27": 3 },
+      "C": { "BOSS": 3 },
+      "D": { "VAR": 3 }
+    },
+    "C09": {
+      "A": { "FBI": 3 },
+      "B": { "XIAO": 3 },
+      "C": { "KSWL": 3 },
+      "D": { "MEME": 3 }
+    },
+    "C10": {
+      "A": { "WIN": 3 },
+      "B": { "XIAO": 2, "CULT": 2 },
+      "C": { "LABU-BU": 3 },
+      "D": { "FM27": 3 }
+    },
+    "C11": {
+      "A": { "999+": 3 },
+      "B": { "YUMY": 3 },
+      "C": { "WTF": 3 },
+      "D": { "DABI-NG": 3 }
+    },
+    "C12": {
+      "A": { "DDDD": 3 },
+      "B": { "LABU-BU": 3 },
+      "C": { "DABI-NG": 3 },
+      "D": { "YUMY": 2, "NPC": 2 }
+    },
+    "S02": {
+      "A": {},
+      "B": {},
+      "C": {},
+      "D": { "SOLO": 3 },
+      "E": {}
+    }
+  },
+  "flow": {
+    "opening": [
+      "J01",
+      "C01",
+      "J08"
+    ],
+    "common": [
+      "J01", "J02", "J03", "J04", "J05", "J06", "J07", "J08", "J09", "J10",
+      "J11", "J12", "J13", "J14", "J15", "J16", "J17", "J18", "J19", "J20",
+      "J21", "J22", "J23", "J24", "J25", "J26",
+      "C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"
+    ],
+    "fixedOptionOrder": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+    ],
+    "league": {
+      "question": "S01",
+      "exclusive": [
+        "national",
+        "none"
+      ],
+      "only": "csl",
+      "result": "WOLF"
+    },
+    "clubCount": {
+      "question": "S02",
+      "singleClub": "A",
+      "multiTrigger": "C",
+      "multiResult": "LABU-BU",
+      "noClub": "E"
+    },
+    "npcGate": {
+      "league": "none",
+      "clubCount": "E",
+      "result": "NPC"
+    },
+    "gate": "S03",
+    "hidden": {
+      "question": "S04",
+      "when": {
+        "S03": "A"
+      },
+      "trigger": [
+        "C",
+        "D"
+      ],
+      "result": "LESE"
+    },
+    "solo": {
+      "question": "C01",
+      "map": {
+        "A": "GOAT-R",
+        "B": "GOAT-M"
+      }
+    },
+    "expert": {
+      "question": "S05",
+      "nameKeys": {
+        "A": "sister",
+        "B": "brother",
+        "C": "expert"
+      },
+      "defaultNameKey": "expert"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+function wrap(ctx, text, width) {
+  const lines = []; let line = '';
+  for (const char of [...text]) {
+    if (char === '\n' || (line && ctx.measureText(line + char).width > width)) { lines.push(line); line = char === '\n' ? '' : char; }
+    else line += char;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function image(src) {
+  return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = new URL(src, document.baseURI).href; });
+}
+function fitText(ctx, text, size, width, family = 'sans-serif', weight = '800') {
+  while (size > 20) {
+    ctx.font = `${weight} ${size}px ${family}`;
+    if (ctx.measureText(text).width <= width) return size;
+    size -= 2;
+  }
+  return size;
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function visibleVerticalBounds(img) {
+  // Sample at a compact 240px height to find exact non-transparent top & bottom in <1ms
+  const s = 240, w = Math.max(1, Math.round(img.width * (s / img.height)));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = s;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0, w, s);
+  try {
+    const data = g.getImageData(0, 0, w, s).data;
+    let minY = s, maxY = -1;
+    for (let y = 0; y < s; y++) {
+      const row = y * w * 4;
+      for (let x = 0; x < w; x++) {
+        if (data[row + x * 4 + 3] > 16) {
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxY >= minY) return { topRatio: minY / s, bottomRatio: (maxY + 1) / s };
+  } catch {}
+  return { topRatio: 0.15, bottomRatio: 0.95 };
+}
+async function drawFace(ctx, p, copy, x, y, width, height, showLabel = true) {
+  // Crisp rounded white card with subtle hairline border matching detail view
+  roundRect(ctx, x, y, width, height, 36);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.strokeStyle = '#e4e7ee';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  const cx = x + width / 2;
+  const innerW = width * 0.84;
+  const sans = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif';
+  const display = '"SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+
+  const labelSize = 32;
+  const labelH = showLabel ? labelSize * 1.25 : 0;
+  const gapLabelName = showLabel ? 22 : 0;
+
+  const nameSize = fitText(ctx, p.name, 86, innerW, sans, '700');
+  const nameH = nameSize * 1.18;
+  const gapNameCode = 14;
+
+  const codeSize = fitText(ctx, p.code, 66, innerW, display, '800');
+  const codeH = codeSize * 1.15;
+
+  // Load portrait & preserve natural character scale (never stretching short/baby figures)
+  const artBox = 640;
+  let loadedImg = null, drawW = 0, drawH = 0, visTop = 0, visHeight = 420;
+  if (p.image) {
+    loadedImg = await image(p.image);
+    const fit = Math.min(artBox / loadedImg.width, artBox / loadedImg.height);
+    drawW = loadedImg.width * fit;
+    drawH = loadedImg.height * fit;
+    const { topRatio, bottomRatio } = visibleVerticalBounds(loadedImg);
+    visTop = drawH * topRatio;
+    visHeight = Math.max(120, drawH * (bottomRatio - topRatio));
+  } else {
+    visHeight = 280;
+  }
+
+  // Tight, balanced gaps matching the detail card lockup
+  const gapCodeArt = 34;
+  const gapArtQuote = 46;
+
+  // Generous readable quote typography
+  const quote = `“${p.quote}”`;
+  let quoteSize = 40, quoteLines = [];
+  while (quoteSize >= 26) {
+    ctx.font = `500 ${quoteSize}px ${sans}`;
+    quoteLines = wrap(ctx, quote, innerW);
+    if (quoteLines.length <= 3) break;
+    quoteSize -= 2;
+  }
+  const quoteLineH = quoteSize * 1.55;
+  const quoteH = quoteLines.length * quoteLineH;
+
+  // Vertically center the entire visible lockup inside the white card
+  const totalH = labelH + gapLabelName + nameH + gapNameCode + codeH + gapCodeArt + visHeight + gapArtQuote + quoteH;
+  let curY = y + Math.max(64, (height - totalH) / 2);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+
+  if (showLabel) {
+    ctx.fillStyle = '#646b75';
+    ctx.font = `500 ${labelSize}px ${sans}`;
+    ctx.fillText(copy.label, cx, curY);
+    curY += labelH + gapLabelName;
+  }
+
+  ctx.fillStyle = '#181a1f';
+  ctx.font = `700 ${nameSize}px ${sans}`;
+  ctx.fillText(p.name, cx, curY);
+  curY += nameH + gapNameCode;
+
+  ctx.fillStyle = p.accent;
+  ctx.font = `800 ${codeSize}px ${display}`;
+  ctx.fillText(p.code, cx, curY);
+  curY += codeH + gapCodeArt;
+
+  if (loadedImg) {
+    // Align the character's ACTUAL visible top pixel to curY so every persona sits tightly under its code
+    ctx.drawImage(loadedImg, cx - drawW / 2, curY - visTop, drawW, drawH);
+  } else {
+    ctx.fillStyle = '#646b75';
+    ctx.font = `500 32px ${sans}`;
+    ctx.fillText(copy.missingArt, cx, curY + visHeight / 2 - 16);
+  }
+  curY += visHeight + gapArtQuote;
+
+  ctx.fillStyle = '#181a1f';
+  ctx.font = `500 ${quoteSize}px ${sans}`;
+  quoteLines.forEach((line, i) => ctx.fillText(line, cx, curY + i * quoteLineH));
+}
+function createCanvas() {
+  const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1560;
+  const ctx = canvas.getContext('2d'); ctx.fillStyle = '#f4f5f8'; ctx.fillRect(0, 0, 1080, 1560);
+  return { canvas, ctx };
+}
+function footer(ctx, copy, sample) {
+  const sans = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif';
+  const display = '"SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#181a1f'; ctx.textAlign = 'left'; ctx.font = `800 44px ${display}`;
+  ctx.fillText(copy.brand, 56, 1468);
+  ctx.fillStyle = '#646b75'; ctx.font = `500 24px ${sans}`;
+  ctx.fillText(copy.subtitle, 196, 1462);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#365b7a'; ctx.font = `600 26px ${sans}`;
+  ctx.fillText(sample ? `${copy.tagline} · ${copy.sample}` : copy.tagline, 1024, 1462);
+}
+async function finish(canvas, filename) {
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('Canvas export failed');
+  return { blob, url: URL.createObjectURL(blob), filename };
+}
+export async function makeShareImage(persona, copy, sample = false) {
+  await document.fonts.ready;
+  const { canvas, ctx } = createCanvas();
+  await drawFace(ctx, persona, copy, 48, 48, 984, 1320, !sample);
+  footer(ctx, copy, sample);
+  return finish(canvas, `FBTI-${persona.id}.png`);
+}
