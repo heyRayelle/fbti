@@ -50,8 +50,8 @@ function visibleVerticalBounds(img) {
   } catch {}
   return { topRatio: 0.15, bottomRatio: 0.95 };
 }
-async function drawFace(ctx, p, copy, x, y, width, height, showLabel = true) {
-  // Crisp rounded white card with subtle hairline border matching detail view
+async function drawFace(ctx, p, copy, x, y, width, height, { showLabel = true, sample = false, footerH = 128 } = {}) {
+  // Unified rounded white card with subtle hairline border and embedded footer
   roundRect(ctx, x, y, width, height, 36);
   ctx.fillStyle = '#ffffff';
   ctx.fill();
@@ -63,6 +63,24 @@ async function drawFace(ctx, p, copy, x, y, width, height, showLabel = true) {
   const innerW = width * 0.84;
   const sans = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif';
   const display = '"SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+
+  // Subtle top-right pill when previewing from the gallery
+  if (sample && copy.sample) {
+    ctx.save();
+    ctx.font = `500 22px ${sans}`;
+    const tw = ctx.measureText(copy.sample).width;
+    const pw = tw + 32, ph = 42;
+    const px = x + width - 38 - pw;
+    const py = y + 36;
+    roundRect(ctx, px, py, pw, ph, 21);
+    ctx.fillStyle = '#f4f5f8';
+    ctx.fill();
+    ctx.fillStyle = '#646b75';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(copy.sample, px + pw / 2, py + ph / 2 + 1);
+    ctx.restore();
+  }
 
   const labelSize = 32;
   const labelH = showLabel ? labelSize * 1.25 : 0;
@@ -106,9 +124,10 @@ async function drawFace(ctx, p, copy, x, y, width, height, showLabel = true) {
   const quoteLineH = quoteSize * 1.55;
   const quoteH = quoteLines.length * quoteLineH;
 
-  // Vertically center the entire visible lockup inside the white card
+  // Vertically center the entire visible lockup in the main area above the embedded footer
+  const contentHeight = height - footerH;
   const totalH = labelH + gapLabelName + nameH + gapNameCode + codeH + gapCodeArt + visHeight + gapArtQuote + quoteH;
-  let curY = y + Math.max(64, (height - totalH) / 2);
+  let curY = y + 10 + Math.max(76, (contentHeight - totalH) / 2);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
@@ -149,29 +168,46 @@ function createCanvas() {
   const ctx = canvas.getContext('2d'); ctx.fillStyle = '#f4f5f8'; ctx.fillRect(0, 0, 1080, 1560);
   return { canvas, ctx };
 }
-function footer(ctx, copy, sample) {
+function footer(ctx, copy, cardX, cardY, cardW, cardH, footerH = 128) {
   const sans = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif';
   const display = '"SF Pro Display", "Helvetica Neue", Arial, sans-serif';
-  ctx.textBaseline = 'alphabetic';
 
-  // Left block: brand title + English subtitle
+  const padX = 48;
+  const divY = cardY + cardH - footerH;
+  const innerLeft = cardX + padX;
+  const innerRight = cardX + cardW - padX;
+  const rowY = divY + footerH / 2;
+
+  // Hairline divider separating portrait section from embedded brand footer
+  ctx.beginPath();
+  ctx.moveTo(innerLeft, divY);
+  ctx.lineTo(innerRight, divY);
+  ctx.strokeStyle = '#e8ecf2';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textBaseline = 'middle';
+
+  // Left: brand mark + hairline separator + tagline
   ctx.textAlign = 'left';
   ctx.fillStyle = '#181a1f';
-  ctx.font = `800 40px ${display}`;
-  ctx.fillText(copy.brand, 56, 1450);
-  ctx.fillStyle = '#646b75';
-  ctx.font = `500 22px ${sans}`;
-  ctx.fillText(copy.subtitle, 56, 1488);
+  ctx.font = `800 32px ${display}`;
+  const brandW = ctx.measureText(copy.brand).width;
+  ctx.fillText(copy.brand, innerLeft, rowY);
 
-  // Right block: tagline + website domain (aligned to the same two baselines)
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#181a1f';
-  ctx.font = `600 26px ${sans}`;
-  ctx.fillText(sample ? `${copy.tagline} · ${copy.sample}` : copy.tagline, 1024, 1446);
+  ctx.fillStyle = '#d0d6e0';
+  ctx.fillRect(innerLeft + brandW + 20, rowY - 12, 2, 24);
+
+  ctx.fillStyle = '#646b75';
+  ctx.font = `500 24px ${sans}`;
+  ctx.fillText(copy.tagline, innerLeft + brandW + 40, rowY + 1);
+
+  // Right: clean slate-blue website domain
   if (copy.url) {
+    ctx.textAlign = 'right';
     ctx.fillStyle = '#365b7a';
-    ctx.font = `600 23px ${display}`;
-    ctx.fillText(copy.url, 1024, 1488);
+    ctx.font = `600 25px ${display}`;
+    ctx.fillText(copy.url, innerRight, rowY + 1);
   }
 }
 async function finish(canvas, filename) {
@@ -182,7 +218,8 @@ async function finish(canvas, filename) {
 export async function makeShareImage(persona, copy, sample = false) {
   await document.fonts.ready;
   const { canvas, ctx } = createCanvas();
-  await drawFace(ctx, persona, copy, 48, 48, 984, 1320, !sample);
-  footer(ctx, copy, sample);
+  const cardX = 48, cardY = 48, cardW = 984, cardH = 1464, footerH = 128;
+  await drawFace(ctx, persona, copy, cardX, cardY, cardW, cardH, { showLabel: !sample, sample, footerH });
+  footer(ctx, copy, cardX, cardY, cardW, cardH, footerH);
   return finish(canvas, `FBTI-${persona.id}.png`);
 }
