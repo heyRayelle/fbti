@@ -8,7 +8,9 @@
   padding: 24px 20px;
 }
 .personality-card { display: flex; flex-direction: column; height: 100%; transition: border-color .15s; }
-.personality-card:hover { border-color: var(--brand); }
+@media (hover: hover) and (pointer: fine) {
+  .personality-card:hover { border-color: var(--brand); }
+}
 .personality-face {
   --face-name-size: 24px;
   --face-code-size: 20px;

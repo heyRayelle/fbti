@@ -38,11 +38,9 @@ h1:focus, main:focus { outline: none; }
 .site-header__right { display: flex; align-items: center; gap: 14px; }
 .site-header nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
 .site-header nav a { padding: 8px 2px; border-bottom: 2px solid transparent; transition: color .15s; }
-.site-header nav a:hover { color: var(--ink); }
 .site-header nav a[aria-current] { color: var(--ink); font-weight: 650; border-bottom-color: var(--brand); }
 .header-socials { display: inline-flex; align-items: center; gap: 4px; padding-left: 14px; border-left: 1px solid var(--line); }
 .header-social { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--muted); transition: color .15s, background .15s; }
-.header-social:hover { color: var(--ink); background: var(--surface-soft); }
 
 /* 通用按钮与链接。 */
 .button {
@@ -53,17 +51,12 @@ h1:focus, main:focus { outline: none; }
   font-size: 15px; font-weight: 600; line-height: 1.4; text-align: center;
   transition: background .15s, border-color .15s, opacity .15s;
 }
-.button:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
 .button.secondary { background: var(--white); color: var(--ink); border-color: var(--line); }
-.button.secondary:hover { border-color: var(--brand); background: var(--surface-soft); }
 .button:disabled { opacity: .42; }
 .full-width { width: 100%; }
 .inline-link { color: var(--brand); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--tint-line); }
-.inline-link:hover { text-decoration-color: var(--brand); }
 .back-link { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; font-size: 14px; color: var(--muted); }
-.back-link:hover { color: var(--ink); }
 .quiet-button { min-height: 36px; padding: 4px 0; border: 0; background: transparent; color: var(--muted); font-size: 13px; }
-.quiet-button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 /* 封面（方案 3 · 聚光白卡）：首屏清爽克制，零溢字，电脑与手机同源呼吸感。 */
 .home-page { padding-block: 36px 48px; }
@@ -123,13 +116,11 @@ h1:focus, main:focus { outline: none; }
   border: 1px solid var(--line);
   transition: border-color .15s;
 }
-.mini-persona:hover { border-color: var(--brand); }
 .mini-persona .portrait { width: 52px; height: 52px; object-fit: contain; }
 .mini-persona span { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 
 .cover-actions { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .cover-sublink { font-size: 13.5px; font-weight: 600; color: var(--brand); padding: 4px 8px; }
-.cover-sublink:hover { text-decoration: underline; text-underline-offset: 4px; }
 .cover-meta { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
 
 /* 六维看球模型卡片。 */
@@ -174,7 +165,6 @@ h1:focus, main:focus { outline: none; }
   background: var(--white); text-align: left;
   transition: border-color .15s, background .15s;
 }
-.option:hover { border-color: #b8c6d4; background: var(--surface-soft); }
 .option.selected { border-color: var(--brand); background: var(--tint); box-shadow: inset 0 0 0 1px var(--brand); }
 .option-letter { flex-shrink: 0; width: 20px; font-size: 12.5px; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
 .option.selected .option-letter { color: var(--brand); }
@@ -198,7 +188,6 @@ h1:focus, main:focus { outline: none; }
 .filter-tabs { display: flex; gap: 6px; }
 .filter-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 14px; border: 1px solid transparent; border-radius: var(--radius-small); background: transparent; font-size: 14px; color: var(--muted); }
 .filter-tabs button[aria-pressed=true] { background: var(--brand); color: var(--white); font-weight: 600; }
-.filter-tabs button:not([aria-pressed=true]):hover { border-color: var(--line); color: var(--ink); }
 .filter-tabs span { font-size: 12px; opacity: .85; }
 .search-field { display: flex; align-items: center; gap: 8px; width: 260px; min-height: 40px; padding: 6px 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-small); color: var(--muted); }
 .search-field input { width: 100%; min-width: 0; border: 0; background: transparent; font-size: 14px; color: var(--ink); }
@@ -330,6 +319,20 @@ h1:focus, main:focus { outline: none; }
   .dim-card__title h3 { font-size: 14.5px; }
   .dim-card__score { font-size: 13px; }
   .dim-card__desc { font-size: 13.5px; }
+}
+/* 仅在支持真实悬停的桌面指针设备上启用 hover 态，避免手机触屏切题后残留深色背景。 */
+@media (hover: hover) and (pointer: fine) {
+  .site-header nav a:hover { color: var(--ink); }
+  .header-social:hover { color: var(--ink); background: var(--surface-soft); }
+  .button:not(:disabled):hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+  .button.secondary:not(:disabled):hover { border-color: var(--brand); background: var(--surface-soft); }
+  .inline-link:hover { text-decoration-color: var(--brand); }
+  .back-link:hover { color: var(--ink); }
+  .quiet-button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .mini-persona:hover { border-color: var(--brand); }
+  .cover-sublink:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .option:hover { border-color: #b8c6d4; background: var(--surface-soft); }
+  .filter-tabs button:not([aria-pressed=true]):hover { border-color: var(--line); color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { animation: none !important; transition: none !important; }
