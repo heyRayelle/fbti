@@ -4,7 +4,17 @@
     "fullName": "Football Fan Personality Test",
     "slogan": "Football-fan MBTI",
     "tagline": "解锁你的看球人格",
-    "copyright": "FBTI · Football Fan Personality Test"
+    "copyright": "FBTI · Football Fan Personality Test",
+    "links": {
+      "github": {
+        "url": "https://github.com/heyRayelle/fbti",
+        "label": "GitHub 项目地址"
+      },
+      "weibo": {
+        "url": "https://weibo.com/u/7430478935",
+        "label": "作者微博"
+      }
+    }
   },
   "nav": {
     "home": "首页",

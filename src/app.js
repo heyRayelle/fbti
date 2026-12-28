@@ -17,6 +17,12 @@ function lockedGallery() {
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const fmt = (str, values) => str.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
 const icon = (name, size = 18) => {
+  if (name === 'github') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>`;
+  }
+  if (name === 'weibo') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.1 19.6c-4.3.4-8-1.5-8.2-4.3-.3-2.8 3-5.4 7.3-5.8 4.3-.4 8 1.5 8.2 4.3.3 2.8-3 5.4-7.3 5.8Zm9.6-9.5c-.4-.1-.6-.2-.4-.7.4-1 .5-1.9 0-2.5-.8-1-2.9-.9-5.3 0 0 0-.8.3-.6-.3.4-1.2.3-2.2-.3-2.8-1.3-1.3-4.8.1-7.8 3.1C3 9.2 1.7 11.6 1.7 13.7c0 3.9 5 6.3 9.9 6.3 6.4 0 10.7-3.7 10.7-6.7 0-1.8-1.5-2.8-2.6-3.2Zm-8.8 7.5c-2.6.3-4.9-.9-5.1-2.6-.2-1.7 1.8-3.4 4.4-3.7 2.6-.3 4.9.9 5.1 2.6.2 1.7-1.8 3.4-4.4 3.7Zm-1-4.7c-1.2.1-2.3.9-2.4 1.9-.1 1 .8 1.7 2 1.6 1.2-.1 2.3-.9 2.4-1.9.1-1-.8-1.7-2-1.6Zm-.6 1.9c-.3 0-.6-.2-.5-.5 0-.3.3-.5.6-.5.3 0 .6.2.5.5 0 .3-.3.5-.6.5Zm7.8-10.1c1.6.4 2.7 1.6 2.9 3.1.1.5.5.8 1 .7.5-.1.8-.5.7-1-.3-2.3-2-4.1-4.3-4.6-.5-.1-1 .2-1.1.7-.1.5.2 1 .8 1.1Zm-.4 2.3c.7.2 1.3.8 1.4 1.5.1.4.4.7.9.6.4-.1.7-.5.6-.9-.2-1.3-1.2-2.4-2.5-2.7-.4-.1-.9.2-1 .6-.1.4.2.8.6.9Z"/></svg>`;
+  }
   const paths = {
     arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>', back:'<path d="m14 5-7 7 7 7"/>', plus:'<path d="M12 5v14M5 12h14"/>', check:'<path d="m5 12 4 4L19 6"/>',
     download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>', share:'<path d="M12 16V3m-5 5 5-5 5 5M5 12v9h14v-9"/>', close:'<path d="m6 6 12 12M6 18 18 6"/>', search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>', ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 5 4-2 6H9l-2-6 5-4ZM12 7V3M7 11l-4-1m6 7-3 3m9-3 3 3m-1-9 4-1"/>', lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>'
@@ -64,7 +70,11 @@ function button(label, action, options = {}) {
   return `<button class="button ${options.secondary ? 'secondary' : ''} ${options.class || ''}" data-action="${action}" ${options.id ? `data-id="${esc(options.id)}"` : ''} ${options.variant ? `data-variant="${esc(options.variant)}"` : ''} ${options.disabled ? 'disabled' : ''}>${options.iconBefore ? icon(options.iconBefore, 17) : ''}${esc(label)}${options.icon ? icon(options.icon, 17) : ''}</button>`;
 }
 function header(page) {
-  return `<header class="site-header"><div class="wrap site-header__inner"><a class="brand" href="#/" aria-label="${esc(C.brand.name)} ${esc(C.nav.home)}">${icon('ball', 22)}<span>${esc(C.brand.name)}</span></a><nav aria-label="${esc(C.brand.name)}"><a href="#/" ${!page ? 'aria-current="page"' : ''}>${esc(C.nav.home)}</a>${discovery ? `<a href="#/gallery" ${page === 'gallery' || page === 'personality' ? 'aria-current="page"' : ''}>${esc(C.nav.gallery)}</a>` : ''}</nav></div></header>`;
+  const links = C.brand?.links;
+  const socials = !page && links
+    ? `<div class="header-socials">${links.github?.url ? `<a class="header-social" href="${esc(links.github.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(links.github.label)}" title="${esc(links.github.label)}">${icon('github', 18)}</a>` : ''}${links.weibo?.url ? `<a class="header-social" href="${esc(links.weibo.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(links.weibo.label)}" title="${esc(links.weibo.label)}">${icon('weibo', 19)}</a>` : ''}</div>`
+    : '';
+  return `<header class="site-header"><div class="wrap site-header__inner"><a class="brand" href="#/" aria-label="${esc(C.brand.name)} ${esc(C.nav.home)}">${icon('ball', 22)}<span>${esc(C.brand.name)}</span></a><div class="site-header__right"><nav aria-label="${esc(C.brand.name)}"><a href="#/" ${!page ? 'aria-current="page"' : ''}>${esc(C.nav.home)}</a>${discovery ? `<a href="#/gallery" ${page === 'gallery' || page === 'personality' ? 'aria-current="page"' : ''}>${esc(C.nav.gallery)}</a>` : ''}</nav>${socials}</div></div></header>`;
 }
 function footer() {
   return `<footer class="site-footer wrap"><span>${esc(C.brand.copyright)}</span></footer>`;

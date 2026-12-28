@@ -35,10 +35,14 @@ h1:focus, main:focus { outline: none; }
 .site-header__inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .brand > span { font: 800 20px/1 var(--font-display); letter-spacing: -.5px; }
+.site-header__right { display: flex; align-items: center; gap: 14px; }
 .site-header nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
 .site-header nav a { padding: 8px 2px; border-bottom: 2px solid transparent; transition: color .15s; }
 .site-header nav a:hover { color: var(--ink); }
 .site-header nav a[aria-current] { color: var(--ink); font-weight: 650; border-bottom-color: var(--brand); }
+.header-socials { display: inline-flex; align-items: center; gap: 4px; padding-left: 14px; border-left: 1px solid var(--line); }
+.header-social { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--muted); transition: color .15s, background .15s; }
+.header-social:hover { color: var(--ink); background: var(--surface-soft); }
 
 /* 通用按钮与链接。 */
 .button {
@@ -281,7 +285,10 @@ h1:focus, main:focus { outline: none; }
   .wrap { padding-inline: 24px; }
   .site-header__inner { height: 56px; }
   .brand > span { font-size: 18px; }
-  .site-header nav { gap: 18px; font-size: 13.5px; }
+  .site-header__right { gap: 10px; }
+  .site-header nav { gap: 16px; font-size: 13.5px; }
+  .header-socials { gap: 2px; padding-left: 10px; }
+  .header-social { width: 30px; height: 30px; }
   .home-page { padding-block: 22px 32px; }
   .home-stack { gap: 14px; }
   .cover-card { padding: 24px 20px 22px; }
