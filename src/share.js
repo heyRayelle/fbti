@@ -153,12 +153,26 @@ function footer(ctx, copy, sample) {
   const sans = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif';
   const display = '"SF Pro Display", "Helvetica Neue", Arial, sans-serif';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#181a1f'; ctx.textAlign = 'left'; ctx.font = `800 44px ${display}`;
-  ctx.fillText(copy.brand, 56, 1468);
-  ctx.fillStyle = '#646b75'; ctx.font = `500 24px ${sans}`;
-  ctx.fillText(copy.subtitle, 196, 1462);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#365b7a'; ctx.font = `600 26px ${sans}`;
-  ctx.fillText(sample ? `${copy.tagline} · ${copy.sample}` : copy.tagline, 1024, 1462);
+
+  // Left block: brand title + English subtitle
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#181a1f';
+  ctx.font = `800 40px ${display}`;
+  ctx.fillText(copy.brand, 56, 1450);
+  ctx.fillStyle = '#646b75';
+  ctx.font = `500 22px ${sans}`;
+  ctx.fillText(copy.subtitle, 56, 1488);
+
+  // Right block: tagline + website domain (aligned to the same two baselines)
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#181a1f';
+  ctx.font = `600 26px ${sans}`;
+  ctx.fillText(sample ? `${copy.tagline} · ${copy.sample}` : copy.tagline, 1024, 1446);
+  if (copy.url) {
+    ctx.fillStyle = '#365b7a';
+    ctx.font = `600 23px ${display}`;
+    ctx.fillText(copy.url, 1024, 1488);
+  }
 }
 async function finish(canvas, filename) {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
