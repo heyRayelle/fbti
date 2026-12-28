@@ -1,11 +1,13 @@
-# FBTI · Football Fan Personality Test
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/b1aee85d-4da9-46a9-a26d-489b68c9b7c7" /># FBTI · Football Fan Personality Test
 
 原创足球球迷人格测试网站（v0.3）：24 种球迷人格（22 种主类型 + 2 个人蜜分支）× 六维看球模型（`Si` 队魂黏性、`Ti` 战术脑洞、`Ne` 抽象乐子、`Te` 血压火力、`Fe` 群居热度、`Se` 松弛享乐）。
 
 纯静态浏览器应用，零后端、零登录、零依赖；所有作答与图鉴解锁进度仅保存在本地浏览器 `localStorage`，不上传任何答案。
 
-题型为本人原创，仅供娱乐参考哦～
-意见建议敬请联络：https://weibo.com/u/7430478935
+似辱似串，似真亦假，就在这样炮火连天且串子满天飞的氛围里，让我们来体验一把足球人格的自我测验。
+
+
+题型及人格均为本人原创，仅供娱乐参考:)。如有好的意见建议欢迎提出，或者联络我：https://weibo.com/u/7430478935
 
 ## 本地预览
 
