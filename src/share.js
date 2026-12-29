@@ -234,9 +234,14 @@ function footer(ctx, copy, cardX, cardY, cardW, cardH, footerH = 128) {
   }
 }
 async function finish(canvas, filename) {
-  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('Canvas export failed');
-  return { blob, url: URL.createObjectURL(blob), filename };
+  const dataUrl = canvas.toDataURL('image/png');
+  const blob = await new Promise(resolve => {
+    if (typeof canvas.toBlob === 'function') canvas.toBlob(resolve, 'image/png');
+    else resolve(null);
+  });
+  if (!blob && !dataUrl) throw new Error('Canvas export failed');
+  const url = blob ? URL.createObjectURL(blob) : dataUrl;
+  return { blob, url, dataUrl, filename };
 }
 export async function makeShareImage(persona, copy, sample = false) {
   await document.fonts.ready;

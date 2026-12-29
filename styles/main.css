@@ -262,7 +262,7 @@ h1:focus, main:focus { outline: none; }
 .image-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .image-dialog-top p { font-size: 13px; color: var(--muted); }
 .icon-button { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 0; background: transparent; color: var(--muted); }
-.image-dialog > img { width: 100%; height: auto; margin-top: 10px; border-radius: 10px; }
+.image-dialog > img { width: 100%; height: auto; margin-top: 10px; border-radius: 10px; -webkit-touch-callout: default; }
 .image-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .image-dialog-actions > * { flex: 1; min-width: 140px; font-size: 14px; }
 .copy-url { width: 100%; min-height: 44px; padding: 10px 12px; margin-block: 14px; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface-soft); font-size: 14px; }

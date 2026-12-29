@@ -212,18 +212,24 @@ async function exportImage(id) {
   if(btn?.disabled)return;
   if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=C.result.saving;}
   try {
-    if(imageExport)URL.revokeObjectURL(imageExport.url);
+    if(imageExport?.url?.startsWith('blob:'))URL.revokeObjectURL(imageExport.url);
     const imgSrc=imagePath(p);
     const heroImg=document.querySelector('.result-poster img.portrait');
     const loadedImg=imgSrc && heroImg && heroImg.complete && heroImg.naturalWidth > 0 && new URL(heroImg.getAttribute('src') || '', document.baseURI).href === new URL(imgSrc, document.baseURI).href ? heroImg : null;
     imageExport=await makeShareImage({...p,accent:accent(p),image:imgSrc,loadedImg},C.share,sample);
+    const inAppWebView=/MicroMessenger|Douban|Weibo|QQ\/|MQQBrowser.*TBS|DingTalk|AlipayClient|xiaohongshu|RedBook|BytedanceWebview/i.test(navigator.userAgent);
     const canNativeShare = (() => {
+      if (inAppWebView || !imageExport.blob) return false;
       try {
         return Boolean(navigator.canShare && navigator.canShare({ files: [new File([imageExport.blob], imageExport.filename, { type: 'image/png' })] }));
       } catch { return false; }
     })();
+    const hintText = inAppWebView ? '长按下方图片即可保存到相册（当前内置浏览器不支持直接点击下载）。' : C.share.hint;
+    const actionsHtml = inAppWebView
+      ? `<button class="button secondary full-width" data-action="close-image">${esc(C.common.close)}</button>`
+      : `<a class="button" href="${imageExport.url}" download="${imageExport.filename}">${icon('download',17)}${esc(C.share.download)}</a>${canNativeShare?button(C.share.native,'native-share',{secondary:true,iconBefore:'share'}):''}`;
     const d=document.querySelector('#image-dialog');d.scrollTop=0;
-    d.innerHTML=`<div class="image-dialog-top"><p>${esc(C.share.hint)}</p><button class="icon-button" data-action="close-image" aria-label="${esc(C.share.close)}">${icon('close',18)}</button></div><img src="${imageExport.url}" alt="${esc(p.name)} ${esc(C.result.save)}"><div class="image-dialog-actions"><a class="button" href="${imageExport.url}" download="${imageExport.filename}">${icon('download',17)}${esc(C.share.download)}</a>${canNativeShare?button(C.share.native,'native-share',{secondary:true,iconBefore:'share'}):''}</div>`;
+    d.innerHTML=`<div class="image-dialog-top"><p>${esc(hintText)}</p><button class="icon-button" data-action="close-image" aria-label="${esc(C.share.close)}">${icon('close',18)}</button></div><img src="${imageExport.dataUrl}" alt="${esc(p.name)} ${esc(C.result.save)}"><div class="image-dialog-actions">${actionsHtml}</div>`;
     d.setAttribute('aria-label',C.result.save);d.showModal();
   } catch {toast(C.share.error);}
   finally {if(btn){btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML=icon('download',17)+esc(C.result.save);}}
