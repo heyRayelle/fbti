@@ -53,7 +53,9 @@ export function evaluateCommon(answers, rules) {
   const maxByType = maxPossibleScores(rules);
   const missing = rules.flow.common.filter(id => !validCommonAnswer(id, answers[id], rules));
   const validCount = rules.flow.common.length - missing.length;
-  const singleClubGuard = answers[rules.flow.clubCount.question] === rules.flow.clubCount.singleClub;
+  const clubCfg = rules.flow.clubCount;
+  const labubuSoftAllowed = answers[clubCfg.question] === (clubCfg.softAllow ?? 'B');
+  const labubuMinStrong = clubCfg.softMinStrongHits ?? 3;
 
   const earned = Object.fromEntries(rules.types.map(t => [t, 0]));
   const scenarioHits = Object.fromEntries(rules.types.map(t => [t, 0]));
@@ -87,7 +89,7 @@ export function evaluateCommon(answers, rules) {
   const rankings = rules.types.map(id => {
     const max = maxByType[id];
     const score = max ? (earned[id] / (max + alpha)) * 100 : 0;
-    const blocked = id === rules.flow.clubCount.multiResult && singleClubGuard;
+    const blocked = id === clubCfg.multiResult && (!labubuSoftAllowed || strongHits[id] < labubuMinStrong);
     return {
       id,
       score,

@@ -100,15 +100,22 @@ test('NPC hard gate triggers when watching none + no favorite club', () => {
   assert.equal(evaluateResult(a, rules).primary, 'NPC');
 });
 
-test('LABU-BU triggers unconditionally on 3+ clubs, and is blocked for single-club fans', () => {
+test('LABU-BU triggers unconditionally on 3+ clubs, and soft path requires S02=B plus >=3 strong hits', () => {
   const multi = { ...idealFor('WTF'), S01: ['epl', 'laliga', 'seriea'], S02: 'C', S03: 'C' };
   assert.equal(evaluateResult(multi, rules).primary, 'LABU-BU');
   // Watching 3 leagues with 1 favorite club does NOT force LABU-BU
   const loyalMultiLeague = { ...idealFor('CULT'), S01: ['epl', 'laliga', 'seriea'], S02: 'A', S03: 'C' };
   assert.equal(evaluateResult(loyalMultiLeague, rules).primary, 'CULT');
-  // Single-club guardrail blocks LABU-BU even if soft answers favor it
-  const blocked = { ...idealFor('LABU-BU'), S02: 'A' };
-  assert.notEqual(evaluateResult(blocked, rules).primary, 'LABU-BU');
+  // Guardrail blocks LABU-BU for S02=A (single club), D (player fan), E (no club)
+  for (const s02 of ['A', 'D', 'E']) {
+    const blocked = { ...idealFor('LABU-BU'), S02: s02 };
+    assert.notEqual(evaluateResult(blocked, rules).primary, 'LABU-BU', `S02=${s02} must block LABU-BU`);
+  }
+  // S02=B with fewer than 3 strong LABU-BU hits is blocked
+  const weakTwoClub = { ...neutralBase(), S02: 'B', J14: 2, J26: 0 };
+  assert.notEqual(evaluateResult(weakTwoClub, rules).primary, 'LABU-BU');
+  // S02=B with >=3 strong LABU-BU hits still resolves cleanly to LABU-BU
+  assert.equal(evaluateResult(idealFor('LABU-BU'), rules).primary, 'LABU-BU');
 });
 
 test('SOLO branches cleanly to GOAT-R / GOAT-M / SOLO via C01 without affecting other types', () => {

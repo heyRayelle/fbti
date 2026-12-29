@@ -29,6 +29,6 @@
 
 ## Functional Invariants Preserved
 - Gallery (`#/gallery`) remains strictly locked behind `localStorage` test completion (`fbti.discovery.v1`); home cover shows 3 locked mystery slots until unlocked.
-- Core authored data (`content/questions.json`, `content/personalities.json`, `content/dimensions.json`) and scoring engines (`src/logic/rules.json`, `src/logic/dimension-rules.json`, `src/logic/engine.js`) remain untouched.
+- Core authored data (`content/questions.json`, `content/personalities.json`, `content/dimensions.json`) and scoring engines (`src/logic/rules.json`, `src/logic/dimension-rules.json`, `src/logic/engine.js`) remain intact; `LABU-BU` soft-pool competition enforces the Plan A dual guardrail (`S02 === "B"` and `strongHits >= 3`, while `S02 === "C"` remains an unconditional hard trigger).
 - PNG share poster (`src/share.js`) stays clean without the radar chart, harmonized to `#f4f5f8` / `#181a1f` / `#365b7a`.
 - Pre-redesign rollback backup preserved at `docs/backups/pre-ui-redesign-v0.3-20261229.zip`.
