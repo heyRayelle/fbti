@@ -47,6 +47,81 @@ function resolvePersona(id, variantKey = null) {
 }
 const accent = p => /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent : '#365b7a';
 const imagePath = p => /^assets\/characters\/[a-z0-9_.-]+\.(png|webp|jpg|svg)$/i.test(p.image || '') ? p.image : null;
+const PRELOAD_CONCURRENCY = 2, PRELOAD_TIMEOUT_MS = 12000;
+let preloadStarted = false, preloadPaused = false, preloadInFlight = 0, preloadResumeTimer, preloadQueue = [];
+const preloadedUrls = new Set(), preloadActive = new Set();
+function initPreloadQueue() {
+  if (preloadStarted || !personas?.length) return;
+  if (navigator.connection?.saveData) return;
+  preloadStarted = true;
+  const seen = new Set();
+  for (const p of personas) {
+    const src = imagePath(p);
+    if (src && !seen.has(src) && !preloadedUrls.has(src)) { seen.add(src); preloadQueue.push(src); }
+  }
+}
+function pumpPreload() {
+  while (!preloadPaused && preloadInFlight < PRELOAD_CONCURRENCY && preloadQueue.length) {
+    const src = preloadQueue.shift();
+    if (!src || preloadedUrls.has(src)) continue;
+    preloadInFlight++;
+    const img = new Image();
+    img.decoding = 'async';
+    let settled = false;
+    const entry = {
+      cancel() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        preloadActive.delete(entry);
+        img.onload = img.onerror = null;
+        img.src = '';
+        preloadInFlight = Math.max(0, preloadInFlight - 1);
+        if (!preloadedUrls.has(src)) preloadQueue.unshift(src);
+      }
+    };
+    const done = ok => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      preloadActive.delete(entry);
+      img.onload = img.onerror = null;
+      if (ok) preloadedUrls.add(src);
+      else img.src = '';
+      preloadInFlight = Math.max(0, preloadInFlight - 1);
+      if (!preloadPaused && preloadQueue.length) setTimeout(pumpPreload, 80);
+    };
+    const timer = setTimeout(() => done(false), PRELOAD_TIMEOUT_MS);
+    preloadActive.add(entry);
+    img.onload = () => done(true);
+    img.onerror = () => done(false);
+    img.src = src;
+  }
+}
+function startPreload() {
+  clearTimeout(preloadResumeTimer);
+  initPreloadQueue();
+  if (!preloadStarted || !preloadQueue.length) return;
+  preloadPaused = false;
+  pumpPreload();
+}
+function pausePreload() {
+  clearTimeout(preloadResumeTimer);
+  preloadPaused = true;
+  for (const entry of [...preloadActive]) entry.cancel();
+}
+function resumePreloadAfterHero() {
+  if (!preloadStarted || !preloadQueue.length) return;
+  const schedule = () => {
+    clearTimeout(preloadResumeTimer);
+    preloadResumeTimer = setTimeout(() => {
+      if (['result', 'personality', 'share'].includes(route()[0])) { preloadPaused = false; pumpPreload(); }
+    }, 1500);
+  };
+  const hero = root.querySelector('img.hero-portrait');
+  if (!hero || hero.complete) schedule();
+  else { hero.addEventListener('load', schedule, { once: true }); hero.addEventListener('error', schedule, { once: true }); }
+}
 function portrait(p, className = '') {
   const src = imagePath(p);
   const cls = className ? `portrait ${className}` : 'portrait';
@@ -184,8 +259,11 @@ function result(sampleId) {
 function render({ focus=true }={}) {
   clearTimeout(autoNextTimer);
   const [page,id,variant]=route();
+  if (page==='result'||page==='personality'||page==='share'||page==='gallery') pausePreload();
   const content=page==='gallery'?gallery():page==='personality'?detail(id,false):page==='share'?detail(id,true,variant):page==='quiz'?quiz():page==='result'?result(id):home();
   root.innerHTML=header(page)+content+footer();
+  if (page==='quiz') startPreload();
+  else if (page==='result'||page==='personality'||page==='share') resumePreloadAfterHero();
   const pageTitle = page==='gallery' ? C.nav.gallery
     : page==='quiz' ? C.nav.start
     : page==='personality' && byId(id) ? byId(id).name
