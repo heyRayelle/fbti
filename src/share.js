@@ -7,8 +7,25 @@ function wrap(ctx, text, width) {
   if (line) lines.push(line);
   return lines;
 }
-function image(src) {
-  return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = new URL(src, document.baseURI).href; });
+function image(src, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    let settled = false;
+    const finishLoad = fn => value => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      fn(value);
+    };
+    const timer = setTimeout(() => {
+      img.src = '';
+      finishLoad(reject)(new Error('Image load timeout'));
+    }, timeoutMs);
+    img.onload = () => finishLoad(resolve)(img);
+    img.onerror = finishLoad(reject);
+    img.src = new URL(src, document.baseURI).href;
+  });
 }
 function fitText(ctx, text, size, width, family = 'sans-serif', weight = '800') {
   while (size > 20) {
@@ -29,7 +46,9 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 function visibleVerticalBounds(img) {
   // Sample at a compact 240px height to find exact non-transparent top & bottom in <1ms
-  const s = 240, w = Math.max(1, Math.round(img.width * (s / img.height)));
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  const s = 240, w = Math.max(1, Math.round(iw * (s / ih)));
   const c = document.createElement('canvas');
   c.width = w; c.height = s;
   const g = c.getContext('2d');
@@ -97,10 +116,14 @@ async function drawFace(ctx, p, copy, x, y, width, height, { showLabel = true, s
   const artBox = 640;
   let loadedImg = null, drawW = 0, drawH = 0, visTop = 0, visHeight = 420;
   if (p.image) {
-    loadedImg = await image(p.image);
-    const fit = Math.min(artBox / loadedImg.width, artBox / loadedImg.height);
-    drawW = loadedImg.width * fit;
-    drawH = loadedImg.height * fit;
+    loadedImg = p.loadedImg && p.loadedImg.complete && p.loadedImg.naturalWidth > 0
+      ? p.loadedImg
+      : await image(p.image);
+    const iw = loadedImg.naturalWidth || loadedImg.width;
+    const ih = loadedImg.naturalHeight || loadedImg.height;
+    const fit = Math.min(artBox / iw, artBox / ih);
+    drawW = iw * fit;
+    drawH = ih * fit;
     const { topRatio, bottomRatio } = visibleVerticalBounds(loadedImg);
     visTop = drawH * topRatio;
     visHeight = Math.max(120, drawH * (bottomRatio - topRatio));

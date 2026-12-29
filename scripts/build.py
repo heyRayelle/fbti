@@ -48,6 +48,7 @@ out=root/'dist'
 if out.exists():shutil.rmtree(out)
 out.mkdir()
 shutil.copy2(root/'index.html',out/'index.html')
+if (root/'_headers').is_file():shutil.copy2(root/'_headers',out/'_headers')
 for folder in ['src','styles','assets']:
  shutil.copytree(root/folder,out/folder,ignore=shutil.ignore_patterns('.DS_Store'))
 (out/'content').mkdir()

@@ -12,7 +12,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/boss.png",
+      "image": "assets/characters/boss.webp",
       "accent": "#786071",
       "number": "01"
     },
@@ -27,7 +27,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/yumy.png",
+      "image": "assets/characters/yumy.webp",
       "accent": "#A77909",
       "number": "02"
     },
@@ -42,7 +42,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/sun.png",
+      "image": "assets/characters/sun.webp",
       "accent": "#527646",
       "number": "03"
     },
@@ -57,7 +57,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/doge.png",
+      "image": "assets/characters/doge.webp",
       "accent": "#278B96",
       "number": "04"
     },
@@ -72,7 +72,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/xiao.png",
+      "image": "assets/characters/xiao.webp",
       "accent": "#754F65",
       "number": "05"
     },
@@ -87,7 +87,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/wtf.png",
+      "image": "assets/characters/wtf.webp",
       "accent": "#89701D",
       "number": "06"
     },
@@ -102,7 +102,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/meme.png",
+      "image": "assets/characters/meme.webp",
       "accent": "#72766B",
       "number": "07"
     },
@@ -117,7 +117,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/fbi.png",
+      "image": "assets/characters/fbi.webp",
       "accent": "#8B6946",
       "number": "08"
     },
@@ -132,7 +132,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/999.png",
+      "image": "assets/characters/999.webp",
       "accent": "#278B96",
       "number": "09"
     },
@@ -147,7 +147,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/var.png",
+      "image": "assets/characters/var.webp",
       "accent": "#303432",
       "number": "10"
     },
@@ -162,7 +162,7 @@
       ],
       "rare": true,
       "branch": false,
-      "image": "assets/characters/labubu.png",
+      "image": "assets/characters/labubu.webp",
       "accent": "#89713C",
       "number": "11"
     },
@@ -177,7 +177,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/dddd.png",
+      "image": "assets/characters/dddd.webp",
       "accent": "#28334F",
       "number": "12",
       "displayNames": {
@@ -197,7 +197,7 @@
       ],
       "rare": true,
       "branch": false,
-      "image": "assets/characters/npc.png",
+      "image": "assets/characters/npc.webp",
       "accent": "#785C6C",
       "number": "13"
     },
@@ -212,7 +212,7 @@
       ],
       "rare": true,
       "branch": false,
-      "image": "assets/characters/kswl.png",
+      "image": "assets/characters/kswl.webp",
       "accent": "#A77909",
       "number": "14"
     },
@@ -227,7 +227,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/lese.png",
+      "image": "assets/characters/lese.webp",
       "accent": "#527646",
       "number": "15"
     },
@@ -242,7 +242,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/lmao.png",
+      "image": "assets/characters/lmao.webp",
       "accent": "#247F7B",
       "number": "16"
     },
@@ -257,7 +257,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/solo.png",
+      "image": "assets/characters/solo.webp",
       "accent": "#567236",
       "number": "17"
     },
@@ -272,7 +272,7 @@
       ],
       "rare": false,
       "branch": true,
-      "image": "assets/characters/GOAT-R.png",
+      "image": "assets/characters/GOAT-R.webp",
       "accent": "#C4242B",
       "number": "17.1"
     },
@@ -287,7 +287,7 @@
       ],
       "rare": false,
       "branch": true,
-      "image": "assets/characters/GOAT-M.png",
+      "image": "assets/characters/GOAT-M.webp",
       "accent": "#2B7BB9",
       "number": "17.2"
     },
@@ -302,7 +302,7 @@
       ],
       "rare": true,
       "branch": false,
-      "image": "assets/characters/dabing.png",
+      "image": "assets/characters/dabing.webp",
       "accent": "#294775",
       "number": "18"
     },
@@ -317,7 +317,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/cult.png",
+      "image": "assets/characters/cult.webp",
       "accent": "#765363",
       "number": "19"
     },
@@ -332,7 +332,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/fm27.png",
+      "image": "assets/characters/fm27.webp",
       "accent": "#393B3D",
       "number": "20"
     },
@@ -347,7 +347,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/win.png",
+      "image": "assets/characters/win.webp",
       "accent": "#278B96",
       "number": "21"
     },
@@ -362,7 +362,7 @@
       ],
       "rare": false,
       "branch": false,
-      "image": "assets/characters/wolf.png",
+      "image": "assets/characters/wolf.webp",
       "accent": "#646644",
       "number": "22"
     }

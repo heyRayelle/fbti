@@ -49,7 +49,8 @@ const accent = p => /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent : '#365b7a';
 const imagePath = p => /^assets\/characters\/[a-z0-9_.-]+\.(png|webp|jpg|svg)$/i.test(p.image || '') ? p.image : null;
 function portrait(p, className = '') {
   const src = imagePath(p);
-  return src ? `<img class="portrait ${className}" src="${esc(src)}" alt="${esc(fmt(C.gallery.imageAlt, { name:p.name }))}" ${className === 'hero-portrait' ? 'fetchpriority="high"' : 'loading="lazy"'} width="1200" height="1200">` : `<div class="portrait-placeholder ${className}"><span class="empty-shirt" aria-hidden="true">${icon('plus', 22)}</span><span>${esc(C.gallery.artPending)}</span></div>`;
+  const cls = className ? `portrait ${className}` : 'portrait';
+  return src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(fmt(C.gallery.imageAlt, { name:p.name }))}" ${className === 'hero-portrait' ? 'fetchpriority="high"' : 'loading="lazy"'} width="800" height="800">` : `<div class="portrait-placeholder ${className}"><span class="empty-shirt" aria-hidden="true">${icon('plus', 22)}</span><span>${esc(C.gallery.artPending)}</span></div>`;
 }
 function toast(text) {
   const el = document.querySelector('#toast'); el.textContent = text; el.classList.add('visible');
@@ -79,8 +80,8 @@ function header(page) {
 function footer() {
   return `<footer class="site-footer wrap"><span>${esc(C.brand.copyright)}</span></footer>`;
 }
-function personalityFace(p, heading = 'h3', showLabel = false) {
-  return `<div class="personality-face" data-persona="${esc(p.id)}">${showLabel ? `<p class="personality-face__label">${esc(C.gallery.typeLabel)}</p>` : ''}<${heading} class="personality-face__name" ${heading==='h1'?'tabindex="-1"':''}>${esc(p.name)}</${heading}><span class="personality-face__code">${esc(p.code)}</span><div class="personality-face__art">${portrait(p)}</div><p class="personality-face__quote">“${esc(p.quote)}”</p></div>`;
+function personalityFace(p, heading = 'h3', showLabel = false, portraitClass = '') {
+  return `<div class="personality-face" data-persona="${esc(p.id)}">${showLabel ? `<p class="personality-face__label">${esc(C.gallery.typeLabel)}</p>` : ''}<${heading} class="personality-face__name" ${heading==='h1'?'tabindex="-1"':''}>${esc(p.name)}</${heading}><span class="personality-face__code">${esc(p.code)}</span><div class="personality-face__art">${portrait(p, portraitClass)}</div><p class="personality-face__quote">“${esc(p.quote)}”</p></div>`;
 }
 function card(p) {
   return `<a class="personality-card" href="#/personality/${esc(p.id)}" style="--character:${accent(p)}">${personalityFace(p)}</a>`;
@@ -105,7 +106,7 @@ function gallery() {
 function detail(id, shared = false, variant = null) {
   const p = resolvePersona(id, shared ? variant : null);
   if (!p) return gallery();
-  return `<main id="main" class="detail-page wrap"><a class="back-link" href="${!shared && discovery ? '#/gallery' : '#/'}">${icon('back',16)}${esc(!shared && discovery ? C.gallery.back : C.gallery.backHome)}</a><div class="detail-layout" style="--character:${accent(p)}"><div class="detail-art">${personalityFace(p,'h1',shared)}</div><article class="detail-copy"><div class="description">${p.description.length ? p.description.map(t=>`<p>${esc(t)}</p>`).join('') : `<p>${esc(C.gallery.shortPending)}</p>`}</div><div class="detail-actions">${button(C.gallery.test,'start')}${!shared && discovery ? button(C.gallery.preview,'sample',{id:p.id,secondary:true}) : ''}</div></article></div></main>`;
+  return `<main id="main" class="detail-page wrap"><a class="back-link" href="${!shared && discovery ? '#/gallery' : '#/'}">${icon('back',16)}${esc(!shared && discovery ? C.gallery.back : C.gallery.backHome)}</a><div class="detail-layout" style="--character:${accent(p)}"><div class="detail-art">${personalityFace(p,'h1',shared,'hero-portrait')}</div><article class="detail-copy"><div class="description">${p.description.length ? p.description.map(t=>`<p>${esc(t)}</p>`).join('') : `<p>${esc(C.gallery.shortPending)}</p>`}</div><div class="detail-actions">${button(C.gallery.test,'start')}${!shared && discovery ? button(C.gallery.preview,'sample',{id:p.id,secondary:true}) : ''}</div></article></div></main>`;
 }
 function quiz() {
   if (!session || expired) { setTimeout(()=>navigate('/'),0); return ''; }
@@ -178,7 +179,7 @@ function result(sampleId) {
   const variant = !sample && report.displayNameKey && report.displayNameKey !== rules.flow.expert.defaultNameKey ? report.displayNameKey : null;
   const p = resolvePersona(report.primary, !sample ? report.displayNameKey : null);
   const dimsHtml = !sample && p ? dimensionSection(report, session.answers, p) : '';
-  return `<main id="main" class="result-page wrap">${sample ? `<div class="result-heading"><span class="result-status">${esc(C.result.sample)}</span></div>` : ''}<div class="result-layout" style="--character:${accent(p)}"><section class="result-poster">${personalityFace(p,'h1',!sample)}</section><div class="result-copy"><div class="description result-description">${p.description.length ? p.description.map(t=>`<p>${esc(t)}</p>`).join('') : `<p>${esc(C.gallery.shortPending)}</p>`}</div><div class="result-actions">${button(C.result.save,'save-image',{id:p.id,iconBefore:'download',class:'full-width'})}${button(C.result.share,'share-link',{id:p.id,variant,secondary:true,iconBefore:'share',class:'full-width'})}</div><div class="result-bottom-actions">${button(C.result.retake,'restart',{secondary:true})}${discovery ? `<a class="inline-link" href="#/gallery">${esc(C.result.others)}</a>` : ''}</div></div></div>${dimsHtml}</main>`;
+  return `<main id="main" class="result-page wrap">${sample ? `<div class="result-heading"><span class="result-status">${esc(C.result.sample)}</span></div>` : ''}<div class="result-layout" style="--character:${accent(p)}"><section class="result-poster">${personalityFace(p,'h1',!sample,'hero-portrait')}</section><div class="result-copy"><div class="description result-description">${p.description.length ? p.description.map(t=>`<p>${esc(t)}</p>`).join('') : `<p>${esc(C.gallery.shortPending)}</p>`}</div><div class="result-actions">${button(C.result.save,'save-image',{id:p.id,iconBefore:'download',class:'full-width'})}${button(C.result.share,'share-link',{id:p.id,variant,secondary:true,iconBefore:'share',class:'full-width'})}</div><div class="result-bottom-actions">${button(C.result.retake,'restart',{secondary:true})}${discovery ? `<a class="inline-link" href="#/gallery">${esc(C.result.others)}</a>` : ''}</div></div></div>${dimsHtml}</main>`;
 }
 function render({ focus=true }={}) {
   clearTimeout(autoNextTimer);
@@ -212,7 +213,10 @@ async function exportImage(id) {
   if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=C.result.saving;}
   try {
     if(imageExport)URL.revokeObjectURL(imageExport.url);
-    imageExport=await makeShareImage({...p,accent:accent(p),image:imagePath(p)},C.share,sample);
+    const imgSrc=imagePath(p);
+    const heroImg=document.querySelector('.result-poster img.portrait');
+    const loadedImg=imgSrc && heroImg && heroImg.complete && heroImg.naturalWidth > 0 && new URL(heroImg.getAttribute('src') || '', document.baseURI).href === new URL(imgSrc, document.baseURI).href ? heroImg : null;
+    imageExport=await makeShareImage({...p,accent:accent(p),image:imgSrc,loadedImg},C.share,sample);
     const canNativeShare = (() => {
       try {
         return Boolean(navigator.canShare && navigator.canShare({ files: [new File([imageExport.blob], imageExport.filename, { type: 'image/png' })] }));
