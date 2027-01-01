@@ -116,7 +116,7 @@ h1:focus, main:focus { outline: none; }
   border: 1px solid var(--line);
   transition: border-color .15s;
 }
-.mini-persona .portrait { width: 52px; height: 52px; object-fit: contain; }
+.mini-persona .portrait { width: 52px; height: 52px; object-fit: contain; filter: none !important; }
 .mini-persona span { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 
 .cover-actions { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; }

@@ -22,7 +22,7 @@
 .personality-face__name { width: 100%; font-size: var(--face-name-size); font-weight: 750; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
 .personality-face__code { position: relative; z-index: 1; max-width: 100%; margin-top: 3px; color: var(--character); font: 800 var(--face-code-size)/1.25 var(--font-display); letter-spacing: -.3px; overflow-wrap: anywhere; }
 .personality-face__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: var(--face-art-height); margin: 2px 0 10px; }
-.personality-face__art .portrait { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.personality-face__art .portrait { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: none !important; }
 .personality-face__art .portrait-placeholder { height: 100%; }
 .personality-face__quote { max-width: 24em; color: var(--muted); font-size: 13.5px; line-height: 1.7; overflow-wrap: anywhere; }
 .portrait-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12.5px; text-align: center; }
