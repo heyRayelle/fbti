@@ -1,7 +1,6 @@
 import { DISCOVERY_KEY, readDiscovery, completedDiscovery } from './discovery.js';
 import { evaluateCommon, evaluateResult, evaluateDimensions, quizPath, isAnswered } from './logic/engine.js';
 import { STORAGE_KEY, createSession, validateSession, reconcile, migrateSession } from './logic/session.js';
-import { makeShareImage } from './share.js';
 
 const root = document.querySelector('#app');
 let autoNextTimer, discovery = null;
@@ -46,7 +45,7 @@ function resolvePersona(id, variantKey = null) {
   };
 }
 const accent = p => /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent : '#365b7a';
-const imagePath = p => /^assets\/characters\/[a-z0-9_.-]+\.(png|webp|jpg|svg)$/i.test(p.image || '') ? p.image : null;
+const imagePath = p => /^assets\/characters\/[a-z0-9_.-]+\.(png|webp|jpg|svg)$/i.test(p.image || '') ? `/${p.image}` : null;
 const PRELOAD_CONCURRENCY = 2, PRELOAD_TIMEOUT_MS = 12000;
 let preloadStarted = false, preloadPaused = false, preloadInFlight = 0, preloadResumeTimer, preloadQueue = [];
 const preloadedUrls = new Set(), preloadActive = new Set();
@@ -125,7 +124,7 @@ function resumePreloadAfterHero() {
 function portrait(p, className = '') {
   const src = imagePath(p);
   const cls = className ? `portrait ${className}` : 'portrait';
-  return src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(fmt(C.gallery.imageAlt, { name:p.name }))}" ${className === 'hero-portrait' ? 'fetchpriority="high"' : 'loading="lazy"'} width="800" height="800">` : `<div class="portrait-placeholder ${className}"><span class="empty-shirt" aria-hidden="true">${icon('plus', 22)}</span><span>${esc(C.gallery.artPending)}</span></div>`;
+  return src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(fmt(C.gallery.imageAlt, { name:p.name }))}" ${className === 'hero-portrait' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="800" height="800">` : `<div class="portrait-placeholder ${className}"><span class="empty-shirt" aria-hidden="true">${icon('plus', 22)}</span><span>${esc(C.gallery.artPending)}</span></div>`;
 }
 function toast(text) {
   const el = document.querySelector('#toast'); el.textContent = text; el.classList.add('visible');
@@ -135,12 +134,32 @@ function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(session)); saveAvailable = true; }
   catch { saveAvailable = false; }
 }
+function staticShareRoute() {
+  const match = location.pathname.match(/^\/s\/([^/]+)(?:\/([^/]+))?\/?$/);
+  if (!match) return null;
+  try {
+    const id = decodeURIComponent(match[1]);
+    const variant = match[2] ? decodeURIComponent(match[2]) : undefined;
+    return variant ? ['share', id, variant] : ['share', id];
+  } catch { return null; }
+}
 function route() {
+  if (!location.hash || location.hash === '#') {
+    const shared = staticShareRoute();
+    if (shared) return shared;
+  }
   let parts; try { parts = decodeURIComponent(location.hash.slice(1) || '/').split('/').filter(Boolean); } catch { return ['']; }
   return parts;
 }
 function navigate(hash) {
-  if (location.hash === `#${hash}`) render(); else location.hash = hash;
+  const target = hash.startsWith('#') ? hash : `#${hash}`;
+  if (location.pathname.startsWith('/s/')) {
+    history.replaceState(null, '', `/${target}`);
+    render();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return;
+  }
+  if (location.hash === target) render(); else location.hash = target;
 }
 function button(label, action, options = {}) {
   return `<button class="button ${options.secondary ? 'secondary' : ''} ${options.class || ''}" data-action="${action}" ${options.id ? `data-id="${esc(options.id)}"` : ''} ${options.variant ? `data-variant="${esc(options.variant)}"` : ''} ${options.disabled ? 'disabled' : ''}>${options.iconBefore ? icon(options.iconBefore, 17) : ''}${esc(label)}${options.icon ? icon(options.icon, 17) : ''}</button>`;
@@ -195,9 +214,8 @@ function quiz() {
   else options = session.optionOrder[q.id].map(id=>q.options.find(o=>o.id===id));
   const selected = id => q.type === 'multi' ? Array.isArray(value)&&value.includes(id) : answered && value===id;
   const hint = q.type === 'multi' ? C.quiz.multiHint : '';
-  const note = q.id===rules.flow.hidden.question ? C.quiz.hiddenNote : q.id===rules.flow.expert.question ? C.quiz.nameNote : '';
   const isLast = session.cursor===path.length-1;
-  return `<main id="main" class="quiz-page wrap"><div class="quiz-shell"><div class="quiz-bar"><a class="back-link" href="#/">${icon('back',16)}${esc(C.quiz.exit)}</a><div class="quiz-bar__right"><span class="quiz-counter">${String(session.cursor+1).padStart(2,'0')} <span class="muted">/ ${total}</span></span><button class="quiet-button" data-action="restart">${esc(C.quiz.restart)}</button></div></div><div class="progress-track" role="progressbar" aria-label="${esc(C.quiz.title)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><span style="width:${Math.max(2, done/total*100)}%"></span></div><section class="quiz-card"><h1 class="question-title" tabindex="-1">${esc(q.text)}</h1>${hint ? `<p class="question-hint">${esc(hint)}</p>` : ''}${note ? `<p class="question-note">${esc(note)}</p>` : ''}<div class="options" role="${q.type==='multi'?'group':'radiogroup'}" aria-label="${esc(q.text)}">${options.map((o,i)=>`<button class="option ${selected(o.id)?'selected':''}" data-option="${esc(o.id)}" data-question="${q.id}" tabindex="${q.type==='multi'||o.id===(value===null||value===undefined?options[0].id:value)?0:-1}" role="${q.type==='multi'?'checkbox':'radio'}" aria-checked="${selected(o.id)}"><span class="option-letter">${q.type==='scale'?String(i+1).padStart(2,'0'):String.fromCharCode(65+i)}</span><span class="option-text">${esc(o.text)}</span><span class="option-indicator">${selected(o.id)?icon('check',14):''}</span></button>`).join('')}</div></section><div class="quiz-bottom">${button(C.quiz.previous,'previous',{secondary:true,iconBefore:'back',disabled:session.cursor===0})}${button(isLast?C.quiz.finish:C.quiz.next,'next',{icon:'arrow',disabled:advancing||!answered||(q.type==='multi'&&!value?.length)})}</div><p class="quiz-save-hint">${esc(saveAvailable?C.quiz.saved:C.quiz.unsaved)}</p></div></main>`;
+  return `<main id="main" class="quiz-page wrap"><div class="quiz-shell"><div class="quiz-bar"><a class="back-link" href="#/">${icon('back',16)}${esc(C.quiz.exit)}</a><div class="quiz-bar__right"><span class="quiz-counter">${String(session.cursor+1).padStart(2,'0')} <span class="muted">/ ${total}</span></span><button class="quiet-button" data-action="restart">${esc(C.quiz.restart)}</button></div></div><div class="progress-track" role="progressbar" aria-label="${esc(C.quiz.title)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><span style="width:${Math.max(2, done/total*100)}%"></span></div><section class="quiz-card"><h1 class="question-title" tabindex="-1">${esc(q.text)}</h1>${hint ? `<p class="question-hint">${esc(hint)}</p>` : ''}<div class="options" role="${q.type==='multi'?'group':'radiogroup'}" aria-label="${esc(q.text)}">${options.map((o,i)=>`<button class="option ${selected(o.id)?'selected':''}" data-option="${esc(o.id)}" data-question="${q.id}" tabindex="${q.type==='multi'||o.id===(value===null||value===undefined?options[0].id:value)?0:-1}" role="${q.type==='multi'?'checkbox':'radio'}" aria-checked="${selected(o.id)}"><span class="option-letter">${q.type==='scale'?String(i+1).padStart(2,'0'):String.fromCharCode(65+i)}</span><span class="option-text">${esc(o.text)}</span><span class="option-indicator">${selected(o.id)?icon('check',14):''}</span></button>`).join('')}</div></section><div class="quiz-bottom">${button(C.quiz.previous,'previous',{secondary:true,iconBefore:'back',disabled:session.cursor===0})}${button(isLast?C.quiz.finish:C.quiz.next,'next',{icon:'arrow',disabled:advancing||!answered||(q.type==='multi'&&!value?.length)})}</div><p class="quiz-save-hint">${esc(saveAvailable?C.quiz.saved:C.quiz.unsaved)}</p></div></main>`;
 }
 function radarSvg(items, copyByCode, ariaLabel) {
   const cx = 230, cy = 180, r = 104, n = items.length;
@@ -260,8 +278,18 @@ function render({ focus=true }={}) {
   clearTimeout(autoNextTimer);
   const [page,id,variant]=route();
   if (page==='result'||page==='personality'||page==='share'||page==='gallery') pausePreload();
-  const content=page==='gallery'?gallery():page==='personality'?detail(id,false):page==='share'?detail(id,true,variant):page==='quiz'?quiz():page==='result'?result(id):home();
-  root.innerHTML=header(page)+content+footer();
+  const prerendered = root.dataset.prerendered;
+  const canReuseHome = prerendered === 'home' && !page && !discovery && (!session || session.complete || expired);
+  const canReuseShare = prerendered === 'share' && page === 'share' && !discovery
+    && root.dataset.prerenderedId === (id || '') && (root.dataset.prerenderedVariant || '') === (variant || '');
+  delete root.dataset.prerendered;
+  delete root.dataset.prerenderedId;
+  delete root.dataset.prerenderedVariant;
+  if (!canReuseHome && !canReuseShare) {
+    const content=page==='gallery'?gallery():page==='personality'?detail(id,false):page==='share'?detail(id,true,variant):page==='quiz'?quiz():page==='result'?result(id):home();
+    root.innerHTML=header(page)+content+footer();
+  }
+  document.documentElement.classList.remove('route-pending');
   if (page==='quiz') startPreload();
   else if (page==='result'||page==='personality'||page==='share') resumePreloadAfterHero();
   const pageTitle = page==='gallery' ? C.nav.gallery
@@ -291,6 +319,7 @@ async function exportImage(id) {
   if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=C.result.saving;}
   try {
     if(imageExport?.url?.startsWith('blob:'))URL.revokeObjectURL(imageExport.url);
+    const { makeShareImage } = await import('./share.js');
     const imgSrc=imagePath(p);
     const heroImg=document.querySelector('.result-poster img.portrait');
     const loadedImg=imgSrc && heroImg && heroImg.complete && heroImg.naturalWidth > 0 && new URL(heroImg.getAttribute('src') || '', document.baseURI).href === new URL(imgSrc, document.baseURI).href ? heroImg : null;
@@ -335,8 +364,18 @@ async function handleAction(action,id,variant) {
   else if(action==='close-image')document.querySelector('#image-dialog').close();
   else if(action==='native-share'&&imageExport){try{await navigator.share({files:[new File([imageExport.blob],imageExport.filename,{type:'image/png'})],title:C.brand.name});}catch(error){if(error.name!=='AbortError')toast(C.share.error);}}
   else if(action==='share-link') {
-    const url=new URL(location.pathname,location.origin);url.hash=variant?`/share/${id}/${variant}`:`/share/${id}`;
-    try {await navigator.clipboard.writeText(url.href);toast(['localhost','127.0.0.1'].includes(location.hostname)?C.result.shareLocal:C.result.shared);}
+    const isLocal = ['localhost','127.0.0.1'].includes(location.hostname);
+    const useStaticShare = document.querySelector('meta[name="fbti-share-mode"]')?.content === 'static' && location.protocol !== 'file:';
+    let url;
+    if (useStaticShare) {
+      const sharePath = variant ? `/s/${encodeURIComponent(id)}/${encodeURIComponent(variant)}` : `/s/${encodeURIComponent(id)}`;
+      url = new URL(sharePath, location.origin);
+    } else {
+      const basePath = location.pathname.startsWith('/s/') ? '/' : location.pathname;
+      url = new URL(basePath, location.origin);
+      url.hash = variant ? `/share/${encodeURIComponent(id)}/${encodeURIComponent(variant)}` : `/share/${encodeURIComponent(id)}`;
+    }
+    try {await navigator.clipboard.writeText(url.href);toast(isLocal?C.result.shareLocal:C.result.shared);}
     catch {const d=document.querySelector('#confirm-dialog');d.innerHTML=`<form method="dialog"><h2>${esc(C.share.copyFailed)}</h2><input class="copy-url" value="${esc(url.href)}" readonly aria-label="${esc(C.result.share)}"><button class="button full-width" value="close">${esc(C.common.close)}</button></form>`;d.showModal();d.querySelector('input').select();}
   }
 }
@@ -355,6 +394,8 @@ function selectOption(option, { autoAdvance = true } = {}) {
 }
 document.addEventListener('click',event=>{
   if(event.target.closest('.skip-link')){event.preventDefault();const main=document.querySelector('main');if(main){main.tabIndex=-1;main.focus({preventScroll:true});main.scrollIntoView({block:'start'});}return;}
+  const hashLink=event.target.closest('a[href^="#/"]');
+  if(hashLink&&location.pathname.startsWith('/s/')){event.preventDefault();navigate(hashLink.getAttribute('href').slice(1));return;}
   const option=event.target.closest('[data-option]');
   if(option&&session){selectOption(option,{autoAdvance:true});return;}
   const target=event.target.closest('[data-action]');if(target&&!target.disabled)handleAction(target.dataset.action,target.dataset.id,target.dataset.variant).catch(()=>toast(C.common.error));
@@ -370,16 +411,47 @@ document.addEventListener('keydown',event=>{
 document.addEventListener('input',event=>{if(event.target.id==='gallery-search'){gallerySearch=event.target.value;const grid=galleryGrid();document.querySelector('#gallery-grid').innerHTML=grid.html;document.querySelector('#gallery-count').textContent=grid.count;}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'auto'});});
 window.addEventListener('storage',event=>{if(!C)return;if(event.key===DISCOVERY_KEY){discovery=readDiscovery(event.newValue);render({focus:false});return;}if(event.key!==STORAGE_KEY)return;try{const incoming=event.newValue?JSON.parse(event.newValue):null;if(incoming&&!validateSession(incoming,questions,rules)){expired=true;toast(C.quiz.expired);return;}session=incoming;expired=false;rememberCompletion();render({focus:false});toast(C.quiz.synced);}catch{toast(C.quiz.badProgress);}});
+async function fetchJson(path, { retries = 2, cache = 'default' } = {}) {
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const r = await fetch(path, { cache });
+      if (!r.ok) {
+        if (r.status >= 500 || r.status === 429) throw new Error(`HTTP ${r.status}: ${path}`);
+        throw Object.assign(new Error(`HTTP ${r.status}: ${path}`), { noRetry: true });
+      }
+      return await r.json();
+    } catch (err) {
+      lastError = err;
+      if (err?.noRetry || attempt === retries) break;
+      await new Promise(resolve => setTimeout(resolve, attempt === 0 ? 350 : 900));
+    }
+  }
+  throw lastError;
+}
+
 try {
-  const load = async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw new Error(path);return r.json();};
-  const [copy,qs,ps,r,dc,dr]=await Promise.all([load('content/site.json'),load('content/questions.json'),load('content/personalities.json'),load('src/logic/rules.json'),load('content/dimensions.json'),load('src/logic/dimension-rules.json')]);
-  C=copy;questions=qs.questions;personas=ps.personalities;rules=r;dimCopy=dc;dimRules=dr;
+  const bundlePath = document.querySelector('meta[name="fbti-bundle"]')?.content;
+  if (bundlePath) {
+    const bundle = await fetchJson(bundlePath, { cache: 'default' });
+    C = bundle.site;
+    questions = bundle.questions.questions;
+    personas = bundle.personalities.personalities;
+    rules = bundle.rules;
+    dimCopy = bundle.dimensions;
+    dimRules = bundle.dimensionRules;
+  } else {
+    const load = path => fetchJson(path, { cache: 'no-cache' });
+    const [copy,qs,ps,r,dc,dr]=await Promise.all([load('/content/site.json'),load('/content/questions.json'),load('/content/personalities.json'),load('/src/logic/rules.json'),load('/content/dimensions.json'),load('/src/logic/dimension-rules.json')]);
+    C=copy;questions=qs.questions;personas=ps.personalities;rules=r;dimCopy=dc;dimRules=dr;
+  }
   document.querySelector('.skip-link').textContent=C.nav.skip;
   try {const raw=localStorage.getItem(STORAGE_KEY);if(raw){const saved=migrateSession(JSON.parse(raw),questions,rules);if(validateSession(saved,questions,rules)){session=saved;save();}else expired=true;}}catch{saveAvailable=false;}
   try { discovery=readDiscovery(localStorage.getItem(DISCOVERY_KEY)); } catch {}
   if (!expired) rememberCompletion();
   render({focus:location.hash.length>1});if(expired)toast(C.quiz.expired);
 } catch {
+  document.documentElement.classList.remove('route-pending');
   const hint = location.protocol === 'file:'
     ? '请通过本地预览服务打开页面，不要直接双击 index.html。'
     : '网络连接异常或页面资料加载失败，请稍后刷新重试。';
